@@ -45,7 +45,7 @@ A API ficará disponível em **http://localhost:5000/swagger/index.html** (ou na
 ```
 
 #### ➡️ Fluxo de uma requisição (Backend)
-
+```
 Use o código com cuidado.
 HTTP POST Request (/api/assistente/...)
 └─► AssistenteController              (API)
@@ -54,6 +54,7 @@ HTTP POST Request (/api/assistente/...)
 └─► Diagnosticar()              → Leitura de Nota Fiscal ou Painel (Visão + Texto)
 └─► ExecutarChamadaIAAsync()
 └─► ChatClient (OpenAI SDK) ──► Google Gemini API (v1beta/openai/)
+```
 
 ## 📁 Frontend (.NET MAUI)
 
