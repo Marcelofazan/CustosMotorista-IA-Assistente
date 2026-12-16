@@ -25,7 +25,7 @@ Assistente inteligente multimodal (texto, visão computacional e voz) para motor
 #### 🔄 Executar a aplicação
 
 ```bash
-cd backend/CustosMotorista.Api
+cd CustosMotorista.Api
 dotnet restore
 dotnet run
 ```
@@ -72,6 +72,6 @@ HTTP POST Request (/api/assistente/...)
 #### 🔄 Executar a aplicação
 
 ```bash
-cd frontend/CustosMotorista.App
+cd MauiApp1
 dotnet restore
 dotnet build -t:Run -f net10.0-android
