@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CustosMotorista.App.Views.CustosPage"
+             Title="Meus Custos">
+
+    <Grid RowDefinitions="Auto, *, Auto, Auto" Padding="16" RowSpacing="12">
+
+        <!-- Resumo do Dia -->
+        <Frame Grid.Row="0" BackgroundColor="#1E293B" CornerRadius="12" Padding="16">
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Total Gasto na Semana" TextColor="#94A3B8" FontSize="13" />
+                <Label Text="R$ 1.245,80" TextColor="White" FontSize="26" FontAttributes="Bold" />
+                <Label Text="Rodados: 1.420 km • Média: R$ 0,88/km" TextColor="#38BDF8" FontSize="12" />
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- Lista de Lançamentos -->
+        <CollectionView Grid.Row="1" x:Name="ListaCustos">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,4" Padding="12" CornerRadius="8" BorderColor="#E2E8F0">
+                        <Grid ColumnDefinitions="*, Auto">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Categoria}" FontAttributes="Bold" FontSize="15" />
+                                <Label Text="{Binding Detalhe}" TextColor="Gray" FontSize="12" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" Text="{Binding ValorFormatado}"
+                                   FontAttributes="Bold" VerticalOptions="Center" TextColor="#DC2626" />
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Painel de Resposta da IA -->
+        <Frame Grid.Row="2" x:Name="CardRespostaIA" IsVisible="False"
+               BackgroundColor="#F0F9FF" BorderColor="#0284C7" CornerRadius="10" Padding="12">
+            <ScrollView MaximumHeightRequest="160">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Assistente IA"
+                           FontAttributes="Bold"
+                           FontSize="13"
+                           TextColor="#0284C7" />
+
+                    <Label FontSize="13" LineBreakMode="WordWrap">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <!-- Texto dinâmico do resumo -->
+                                <Span x:Name="SpanTextoResumo" TextColor="#0F172A" />
+
+                                <!-- Atalho clicável dentro do próprio Label -->
+                                <Span x:Name="SpanBotaoOuvir"
+                                      Text="   [ 🔊 Ouvir resumo ]"
+                                      TextColor="#0284C7"
+                                      FontAttributes="Bold">
+                                    <Span.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnOuvirResumoClicked" />
+                                    </Span.GestureRecognizers>
+                                </Span>
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                </VerticalStackLayout>
+            </ScrollView>
+        </Frame>
+
+        <!-- Botões de Ação (2 linhas para caber bem no celular sem cortar texto) -->
+        <Grid Grid.Row="3" RowDefinitions="Auto, Auto" ColumnDefinitions="*, *" RowSpacing="8" ColumnSpacing="10">
+            <Button Grid.Row="0" Grid.Column="0"
+                    Text="Resumir Gastos"
+                    BackgroundColor="#0F172A"
+                    TextColor="White"
+                    Clicked="OnResumirClicked" />
+
+            <Button Grid.Row="0" Grid.Column="1"
+                    Text="Ajuda na Tela"
+                    BackgroundColor="#0284C7"
+                    TextColor="White"
+                    Clicked="OnAjudaTelaClicked" />
+
+            <Button Grid.Row="1" Grid.ColumnSpan="2"
+                    Text="📷 Diagnosticar Foto / Nota Fiscal"
+                    BackgroundColor="#059669"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    Clicked="OnDiagnosticarClicked" />
+        </Grid>
+
+        <ActivityIndicator Grid.RowSpan="4" x:Name="Loading" IsRunning="False"
+                           HorizontalOptions="Center" VerticalOptions="Center" />
+    </Grid>
+</ContentPage>
