@@ -75,3 +75,13 @@ HTTP POST Request (/api/assistente/...)
 cd MauiApp1
 dotnet restore
 dotnet build -t:Run -f net10.0-android
+
+
+#### Fluxo de dados (App)
+```
+CustosPage.xaml.cs
+├─ OnResumirClicked()      → Serializa custos JSON   → AssistenteApiService.ObterResumoCustosAsync()
+├─ OnAjudaTelaClicked()    → Screenshot.CaptureAsync → AssistenteApiService.PedirAjudaDaTelaAsync()
+├─ OnDiagnosticarClicked() → MediaPicker (Foto)      → AssistenteApiService.DiagnosticarFotoAsync()
+└─ OnOuvirResumoClicked()  → Limpa Markdown          → TextToSpeech.Default.SpeakAsync() (Áudio PT-BR)
+```
