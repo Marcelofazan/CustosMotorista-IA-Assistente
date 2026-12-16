@@ -1,8 +1,9 @@
+
 ## 🤖 CustosMotorista-IA-Assistente
 Assistente inteligente multimodal (texto, visão computacional e voz) para motoristas de aplicativo e caminhoneiros, desenvolvido em **.NET MAUI 10** com API em **C# ASP.NET Core** integrada ao **Google Gemini** via SDK OpenAI.
 
 #### 🎨 Aqui está uma demonstração do projeto
-<img width="700" height="350" alt="Assistente_IA_Motorista" src="https://github.com" />
+<img width="700" height="350" alt="AssistenteIAGemini" src="https://github.com/user-attachments/assets/5d37cf97-dcd0-4357-94b1-2a5e5d07c219" />
 
 #### 💬 Requisitos do Projeto
 - Conta no **Google AI Studio** para geração da chave de API gratuita (`Gemini:ApiKey`).
