@@ -10,7 +10,7 @@ Assistente inteligente multimodal (texto, visão computacional e voz) para motor
 - .NET SDK instalado (Backend e .NET MAUI).
 - Permissões de Câmera e Galeria configuradas no `AndroidManifest.xml` / `Info.plist`.
 
-## 📁 Backend (API)
+## 📁 CustosMotorista.Api
 
 #### 📋 O que você vai ver nesse Projeto
 
@@ -57,7 +57,7 @@ HTTP POST Request (/api/assistente/...)
 └─► ChatClient (OpenAI SDK) ──► Google Gemini API (v1beta/openai/)
 ```
 
-## 📁 Frontend (.NET MAUI)
+## 📁 MauiApp1
 
 #### 📋 O que você vai ver nesse Projeto
 
