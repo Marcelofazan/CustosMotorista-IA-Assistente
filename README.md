@@ -39,7 +39,7 @@ A API ficará disponível em **http://localhost:5000/swagger/index.html** (ou na
 ```json
 {
   "Gemini": {
-    "ApiKey": "[SUA_CHAVE_GEMINI_AQUI]"
+    "ApiKey": "[SUA_CHAVE_GEMINI]"
   }
 }
 ```
