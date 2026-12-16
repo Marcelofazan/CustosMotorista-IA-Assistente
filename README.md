@@ -75,7 +75,7 @@ HTTP POST Request (/api/assistente/...)
 cd MauiApp1
 dotnet restore
 dotnet build -t:Run -f net10.0-android
-
+```
 
 #### Fluxo de dados (App)
 
