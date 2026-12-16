@@ -78,8 +78,8 @@ dotnet build -t:Run -f net10.0-android
 
 
 #### Fluxo de dados (App)
-```
-CustosPage.xaml.cs
+
+```bash
 ├─ OnResumirClicked()      → Serializa custos JSON   → AssistenteApiService.ObterResumoCustosAsync()
 ├─ OnAjudaTelaClicked()    → Screenshot.CaptureAsync → AssistenteApiService.PedirAjudaDaTelaAsync()
 ├─ OnDiagnosticarClicked() → MediaPicker (Foto)      → AssistenteApiService.DiagnosticarFotoAsync()
